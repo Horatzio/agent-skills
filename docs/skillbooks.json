@@ -8,6 +8,11 @@
       "description": "Skills for running an agent workflow continuously and autonomously \u2014 24/7 loops, error reporting to the user, subagent fleets, file-backed state and handovers, surviving model API failures, and an arbiter observing the whole run.",
       "url": "https://github.com/Horatzio/agent-skills/blob/main/skillbooks/continuous-autonomous-agent-workflows.md"
     },
+    "creating-an-orchestrator-skill": {
+      "title": "Creating one agent skill that orchestrates a complex, multi-stage workflow",
+      "description": "Skills for authoring a single agent skill that plans a workflow, splits it into stages, delegates stages to subagents and deterministic scripts running in parallel, carries state between stages, verifies each stage, and keeps the run's context from rotting.",
+      "url": "https://github.com/Horatzio/agent-skills/blob/main/skillbooks/creating-an-orchestrator-skill.md"
+    },
     "hosting-simple-websites-login-cloudflare": {
       "title": "Hosting simple websites with login on Cloudflare",
       "description": "Skills for hosting a simple static website on Cloudflare with a login in front of it \u2014 Pages hosting, Access login, Wrangler deploys, domains and TLS, security hardening, edge dynamics, and monitoring.",
