@@ -75,6 +75,11 @@
   .card a.repo { font-weight: 400; }
   .card.own { border-top-color: #a490c2; }
   .card.skillbook { border-top-color: #d4af37; }
+  .card.visualizer { border-top-color: #2dd4bf; aspect-ratio: auto; }
+  .viz-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr)); gap: 0.75rem; margin: 1rem 0; }
+  .viz-preview { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid #4a4e8f; border-radius: 8px; background: #2b1e3e; }
+  .viz-preview a { position: absolute; inset: 0; }
+  .viz-preview iframe { position: absolute; top: 0; left: 0; width: 1280px; height: 720px; border: 0; transform-origin: 0 0; pointer-events: none; }
   .card a { font-weight: 700; text-decoration: none; }
   .card a:hover { text-decoration: underline; }
   .card .repo { display: block; margin-top: auto; font-size: 0.85rem; opacity: 0.8; }
@@ -83,6 +88,7 @@
   .badge.own { background: #a490c2; color: #2b1e3e; }
   .badge.ref { background: #4a4e8f; color: #e6e6fa; }
   .badge.book { background: #d4af37; color: #2b1e3e; }
+  .badge.viz { background: #2dd4bf; color: #2b1e3e; }
   .legend { font-size: 0.9rem; }
   .legend .badge { margin-left: 0; margin-right: 0.25rem; }
   .back-link { font-weight: 700; text-decoration: none; margin-right: 0.5rem; }
@@ -120,6 +126,9 @@
        raw.githubusercontent.com (github.com/Horatzio/agent-skills/blob/ ->
        raw.githubusercontent.com/Horatzio/agent-skills/). Fetch it and read
        the skillbook's table of skills.
+  Visualizers (standalone HTML pages from Horatzio/vizlib) are listed in
+  visualizers.json in this same directory; each entry's "url" is the live
+  page on GitHub Pages and "source_url" its folder in the vizlib repo.
 -->
 
 <script src="vendor/marked.min.js"></script>
@@ -209,14 +218,65 @@
   }
 
   function fetchSkillbooks(i) {
-    if (i >= bookUrls.length) return;
+    if (i >= bookUrls.length) { fetchVisualizers(0); return; }
     fetch(bookUrls[i]).then(function (r) {
       if (!r.ok) throw new Error(r.status);
       return r.json();
     }).then(function (doc) {
       var html = skillbookGrid(doc.skillbooks || {});
       if (html) detailEl.insertAdjacentHTML('beforeend', html);
+      fetchVisualizers(0);
     }).catch(function () { fetchSkillbooks(i + 1); });
+  }
+
+  // visualizers.json candidates: same directory guesses as the registry.
+  // Visualizers are standalone HTML pages in Horatzio/vizlib, served by
+  // GitHub Pages; cards link out to the live page and embed a small live
+  // preview (the page rendered at 1280x720, scaled down to card width).
+  var vizUrls = [];
+  candidates.forEach(function (u) { vizUrls.push(u.replace(/skills\.json$/, 'visualizers.json')); });
+
+  function visualizerGrid(viz) {
+    var names = Object.keys(viz).sort();
+    if (!names.length) return '';
+    var cards = names.map(function (n) {
+      var v = viz[n];
+      var raw = v.description || '';
+      if (raw.length > 160) raw = raw.slice(0, 160).replace(/\s+\S*$/, '') + '…';
+      var desc = raw ? esc(raw) : '';
+      var emoji = v.emoji ? '<span class="emoji">' + esc(v.emoji) + '</span>' : '';
+      return '<article class="card visualizer">' +
+        '<div class="viz-preview"><iframe src="' + esc(v.url) + '" title="' + esc(v.title) + ' preview" loading="lazy" tabindex="-1"></iframe>' +
+        '<a href="' + esc(v.url) + '" target="_blank" rel="noopener" aria-label="Open ' + esc(v.title) + '"></a></div>' +
+        '<div class="title">' + emoji + '<a href="' + esc(v.url) + '" target="_blank" rel="noopener">' + esc(v.title) + ' ↗</a></div>' +
+        '<span class="badge viz">Visualizer</span>' +
+        (desc ? '<p class="desc">' + desc + '</p>' : '') +
+        '<a class="repo" href="' + esc(v.source_url) + '">' + esc(v.source_path || v.source_url) + '</a></article>';
+    }).join('');
+    return '<h2 id="visualizers">Visualizers</h2><p class="legend"><span class="badge viz">Visualizer</span> standalone pages from the <a href="https://github.com/Horatzio/vizlib">vizlib</a> library — previews are live, click to open full-screen</p><div class="viz-grid">' + cards + '</div>';
+  }
+
+  function fitPreviews() {
+    var previews = detailEl.querySelectorAll('.viz-preview');
+    Array.prototype.forEach.call(previews, function (p) {
+      var f = p.querySelector('iframe');
+      if (f && p.clientWidth) f.style.transform = 'scale(' + (p.clientWidth / 1280) + ')';
+    });
+  }
+  window.addEventListener('resize', fitPreviews);
+
+  function fetchVisualizers(i) {
+    if (i >= vizUrls.length) return;
+    fetch(vizUrls[i]).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    }).then(function (doc) {
+      var html = visualizerGrid(doc.visualizers || {});
+      if (html) {
+        detailEl.insertAdjacentHTML('beforeend', html);
+        fitPreviews();
+      }
+    }).catch(function () { fetchVisualizers(i + 1); });
   }
 
   function renderSkill(entry, name) {
@@ -297,7 +357,7 @@
     }
 
     if (!name) {
-      statusEl.innerHTML = 'No skill specified. Use <code>?s=&lt;skill-name&gt;</code> — available skills and skillbooks:';
+      statusEl.innerHTML = 'No skill specified. Use <code>?s=&lt;skill-name&gt;</code> — available skills, skillbooks and visualizers:';
       detailEl.innerHTML = cardGrid(skills, names);
       fetchSkillbooks(0);
       return;
