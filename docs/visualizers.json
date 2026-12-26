@@ -1,0 +1,31 @@
+{
+  "generated_from": "Horatzio/vizlib on main (hand-maintained)",
+  "note": "One entry per visualizer listed on the skills page. url is the live GitHub Pages page in vizlib; source_url is its folder in the vizlib repo. Update when visualizers are added to or removed from vizlib.",
+  "version": 1,
+  "visualizers": {
+    "star-net": {
+      "description": "A net of stars and a 100-dot brain inside a tumbling dodecahedron — Nebula to Entropy on a 180-second cycle. The animated background of this page, full-screen.",
+      "emoji": "🌌",
+      "source_path": "vizlib/star-net",
+      "source_url": "https://github.com/Horatzio/vizlib/tree/main/star-net",
+      "title": "Star Net",
+      "url": "https://horatzio.github.io/vizlib/star-net/"
+    },
+    "workflow-graph": {
+      "description": "An email workflow as a glowing node graph — six levels from reply watch to damage control, ending in the Sunday Inbox Report.",
+      "emoji": "🕸️",
+      "source_path": "vizlib/workflow-graph-visualizer",
+      "source_url": "https://github.com/Horatzio/vizlib/tree/main/workflow-graph-visualizer",
+      "title": "Workflow Graph",
+      "url": "https://horatzio.github.io/vizlib/workflow-graph-visualizer/"
+    },
+    "passkeys": {
+      "title": "How Passkeys Work",
+      "emoji": "🔑",
+      "description": "Cross-device sign-in, step by step: the desktop shows a QR code, the phone scans it, Bluetooth proves proximity, Face ID unlocks the key, and the phone signs the server's challenge.",
+      "url": "https://horatzio.github.io/vizlib/passkeys/",
+      "source_url": "https://github.com/Horatzio/vizlib/tree/main/passkeys",
+      "source_path": "vizlib/passkeys"
+    }
+  }
+}
