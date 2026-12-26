@@ -18,6 +18,11 @@
       "description": "Skills for hosting a simple static website on Cloudflare with a login in front of it \u2014 Pages hosting, Access login, Wrangler deploys, domains and TLS, security hardening, edge dynamics, and monitoring.",
       "url": "https://github.com/Horatzio/agent-skills/blob/main/skillbooks/hosting-simple-websites-login-cloudflare.md"
     },
+    "html-game-development": {
+      "title": "HTML game development",
+      "description": "Skills for building playable browser games, mainly 2D: vanilla HTML5 Canvas, Phaser and PixiJS (Three.js where the game goes 3D), from core-loop design and sprites through gameplay systems, audio, mobile UI and meta-progression to performance, playtesting and publishing.",
+      "url": "https://github.com/Horatzio/agent-skills/blob/main/skillbooks/html-game-development.md"
+    },
     "prompt-clarification-disambiguation": {
       "title": "Improving, clarifying and disambiguating a prompt for an agent",
       "description": "Skills for turning a vague, ambiguous or weak prompt for an agent into a clear, precise, executable brief \u2014 clarifying, disambiguating, eliciting, rewriting, interrogating, evaluating and optimizing.",
